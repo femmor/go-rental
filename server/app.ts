@@ -1,7 +1,5 @@
 import express from 'express';
-import dotenv from 'dotenv';
-
-dotenv.config();
+import { connectDb } from './config/connectDb';
 
 const app = express();
 
@@ -15,6 +13,16 @@ app.get('/health', (req, res) => {
     })
 });
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+// Connect to DB and start the server
+const startServer = async () => {
+    try {
+        await connectDb();
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error('Failed to start server:', error);
+    }
+}
+
+startServer();
